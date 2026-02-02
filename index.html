@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Soup</title>
+    <style>
+        img {
+            width: 500px;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="showSoup()">What is my soup?</button>
+    <br>
+    <!--Image selection was done with a tutorial, and then chatGPT to add captions-->
+    <img id="randomSoup">
+    <div id="caption">This reveals your soup. What that means is up to you.</div>
+    <br>
+    <div>The caption part was done with chatGPT and im not gonna lie it pissed me off. The image stuff was working fine, and then chatGPT broke it, kept breaking it, and only once i ran out of "free gpt5" did I actually get the very simple solution</div>
+    <script>
+        
+        const soups = [
+            {
+                src: "images/chickensoup.png",
+                caption: "Classic chicken soup, good for illness"
+            },
+            {
+                src: "images/tomatosoup.png",
+                caption: "Tomato soup, straight from the can"
+            },
+            {
+                src: "images/onionsoup.png",
+                caption: "French onion soup... no one likes french onion soup"
+            },
+            {
+                src: "images/misosoup.jpg",
+                caption: "Miso soup, simple and the tofu is like the best part"
+            },
+            {
+                src: "images/mushroomsoup.png",
+                caption: "Cream of mushroom. No comment, I've never tried it"
+            }
+        ];
+
+        function showSoup() {
+            const randomIndex = Math.floor(Math.random() * soups.length);
+            const selected = soups[randomIndex];
+            document.getElementById("randomSoup").src = selected.src;
+            document.getElementById("caption").textContent = selected.caption;
+
+            
+        }
+
+    </script>
+</body>
+</html>
